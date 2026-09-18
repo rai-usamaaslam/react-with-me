@@ -1,10 +1,23 @@
-import ProfileCard from "./components/ProfileCard";
-const App = () => {
+import Header from "./components/Header";
+import Profile from "./components/ProfileCard";
+import Card from "./components/Card";
+import Button from "./components/Button";
+import Footer from "./components/Footer";
+
+function App() {
   return (
-    <div>
-      <ProfileCard />
-    </div>
+    <>
+      <Header />
+
+      <Profile />
+
+      <Card />
+
+      <Button />
+
+      <Footer />
+    </>
   );
-};
+}
 
 export default App;

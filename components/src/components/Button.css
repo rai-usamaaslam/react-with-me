@@ -1,0 +1,18 @@
+.button-container {
+  text-align: center;
+  margin: 20px;
+}
+
+.custom-button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.custom-button:hover {
+  background-color: #1d4ed8;
+}
