@@ -12,7 +12,7 @@ Child
 Grandchild
   ↓ props
 Target Component
-
+```
 
 * The parent has the data.
 * The data is passed through props to each child.
@@ -42,5 +42,4 @@ function Child({ username }) {
 ### Problem
 
 Props drilling can make an application harder to maintain when data needs to pass through many components.
-
 
