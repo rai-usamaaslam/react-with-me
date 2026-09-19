@@ -1,16 +1,46 @@
-# React + Vite
+## Props Drilling
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Props drilling** is the process of passing data from a parent component to a deeply nested child component through intermediate components.
 
-Currently, two official plugins are available:
+### How It Works
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```text
+Parent
+  ↓ props
+Child
+  ↓ props
+Grandchild
+  ↓ props
+Target Component
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* The parent has the data.
+* The data is passed through props to each child.
+* Intermediate components pass the props even if they don't use the data.
+* The final component receives and uses the data.
 
-## Expanding the ESLint configuration
+### Example
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```jsx
+function App() {
+  const username = "Ali";
+
+  return <Parent username={username} />;
+}
+
+function Parent({ username }) {
+  return <Child username={username} />;
+}
+
+function Child({ username }) {
+  return <h1>Hello, {username}</h1>;
+}
+```
+
+**Data flow:** `App → Parent → Child`
+
+### Problem
+
+Props drilling can make an application harder to maintain when data needs to pass through many components.
+
+
